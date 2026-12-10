@@ -1,4 +1,4 @@
-# Task Tracker – Jenkins CI/CD on AWS EC2 (CSC336 Assignment 3)
+# Task Tracker – Jenkins CI/CD on AWS EC2 (CSC336 Assignment 3) webhook
 
 A small Flask web app that saves tasks in **MySQL**. Jenkins lints, builds, deploys
 (app + DB in separate Docker containers), runs containerized Selenium tests, and emails
