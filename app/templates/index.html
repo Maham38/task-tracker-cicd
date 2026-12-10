@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Tracker</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; background: #eef2f0;
+           color: #1f2d2a; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 34rem; margin: 0 auto; }
+    h1 { font-size: 2.2rem; margin: 0 0 .25rem; }
+    p.sub { margin: 0 0 1.5rem; color: #4d5f5a; }
+    form.add { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+    input[type=text] { flex: 1; padding: .6rem .75rem; font-size: 1rem;
+                       border: 2px solid #2f6b5e; border-radius: 4px; }
+    button { font: inherit; cursor: pointer; border-radius: 4px; }
+    #add-btn { background: #2f6b5e; color: #fff; border: none; padding: .6rem 1rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li.task-item { display: flex; justify-content: space-between; align-items: center;
+                   padding: .7rem 0; border-bottom: 1px solid #c7d3cf; }
+    .delete-btn { background: none; border: 1px solid #a33b2f; color: #a33b2f;
+                  padding: .25rem .6rem; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #e0a526; }
+    #empty { color: #4d5f5a; font-style: italic; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Task Tracker</h1>
+  <p class="sub">Tasks are saved in a MySQL database.</p>
+
+  <form class="add" action="/add" method="post">
+    <input type="text" id="task-input" name="title" placeholder="What needs doing?" required>
+    <button type="submit" id="add-btn">Add task</button>
+  </form>
+
+  {% if tasks %}
+  <ul id="task-list">
+    {% for task in tasks %}
+    <li class="task-item">
+      <span class="task-title">{{ task.title }}</span>
+      <form action="/delete/{{ task.id }}" method="post">
+        <button type="submit" class="delete-btn">Delete</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <ul id="task-list"></ul>
+  <p id="empty">No tasks yet. Add one above.</p>
+  {% endif %}
+</main>
+</body>
+</html>
